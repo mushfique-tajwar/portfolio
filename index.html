@@ -7,56 +7,120 @@
     <meta name="claude:viewport-fit-sides" content="cover">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
     <style>
-        :root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}*{box-sizing:border-box}
-        /* Layout: single left-aligned column; photo and contact buttons beside the name; ruled project rows */
         :root{color-scheme:light;--bg:#fff;--surface:#fff;--ink:#111c36;--muted:#4f5b75;--line:#e3e8f2;--accent:#1857e6;--on:#fff;--tint:#eef4ff;
         --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif}
-        html{scroll-behavior:smooth}
-        body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--body)}
+        *{box-sizing:border-box}
+        html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+        body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body)}
+        img{max-width:100%}
+        [hidden]{display:none!important}
         .wrap{max-width:1000px;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
         h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
-        h1{font-size:clamp(3rem,10vw,6.25rem);letter-spacing:-.035em;line-height:.98}
-        h2{font-size:2rem;margin-bottom:24px}h3{font-size:1.25rem;font-weight:700}
-        p{margin:0}a{color:var(--accent)}
-        nav{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:flex-end;padding-block:20px}
-        nav a{color:var(--muted);text-decoration:none;font-weight:500}nav a:hover{color:var(--accent)}
-        .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 56px;align-items:center;padding-block:32px 0}
-        .photo{width:clamp(180px,26vw,280px);aspect-ratio:1;border-radius:50%;background:var(--tint);display:grid;place-items:center;overflow:hidden;font:700 4rem var(--display);color:var(--accent)}
-        .photo>*{grid-area:1/1}.photo img{width:100%;height:100%;object-fit:cover}
-        .contact{margin-top:24px;background:var(--tint);border-radius:14px;padding:24px 20px;grid-column:1/-1;text-align:center}
-        .contact h2{font-size:2.5rem;margin:0 auto 12px}
-        .contact .row{justify-content:center}
-        .details{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:14px;font-weight:600;overflow-wrap:anywhere}.details span{user-select:all}
-        .lede{font-size:1.2rem;color:var(--muted);max-width:56ch;margin:24px 0 28px}
+        h1{font-size:clamp(2.25rem,9vw,6.25rem);letter-spacing:-.035em;line-height:1.02}
+        h2{font-size:clamp(1.6rem,5vw,2rem);margin-bottom:20px}
+        h3{font-size:1.2rem;font-weight:700}
+        p{margin:0}
+        a{color:var(--accent)}
+
+        /* Navigation */
+        nav{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:flex-end;padding-block:18px}
+        nav a{color:var(--muted);text-decoration:none;font-weight:500;padding-block:4px}
+        nav a:hover{color:var(--accent)}
+
+        /* Hero */
+        .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 56px;align-items:center;padding-block:24px 0}
+        .photo{width:clamp(140px,26vw,280px);aspect-ratio:1;border-radius:50%;background:var(--tint);display:grid;place-items:center;overflow:hidden;font:700 clamp(2.75rem,6vw,4rem) var(--display);color:var(--accent)}
+        .photo>*{grid-area:1/1}
+        .photo img{width:100%;height:100%;object-fit:cover}
+        .lede{font-size:clamp(1.05rem,2.5vw,1.2rem);color:var(--muted);max-width:56ch;margin:18px 0 24px}
+
+        /* Buttons & Rows */
         .row{display:flex;flex-wrap:wrap;gap:10px}
-        .btn{display:inline-block;font:600 .9rem var(--body);color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 16px;text-decoration:none;cursor:pointer}
+        .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;font:600 .9rem var(--body);color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 16px;text-decoration:none;cursor:pointer}
         .btn:hover{border-color:var(--accent)}
         .btn.solid{background:var(--accent);border-color:var(--accent);color:var(--on)}
         :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-        section{padding-block:72px 0;scroll-margin-top:16px}
+
+        /* Sections */
+        section{padding-block:clamp(44px,8vw,72px) 0;scroll-margin-top:16px}
+        section > p{color:var(--muted);margin-bottom:8px}
+
+        /* Thesis */
         .thesis{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,5vw,40px)}
-        .thesis h3{font-size:1.7rem}.thesis>.btn{margin:0 6px 8px 0}.thesis>p{max-width:65ch;margin:14px 0 20px}
-        .facts{display:flex;flex-wrap:wrap;gap:16px 48px;margin:0 0 24px}
-        .facts div{display:flex;flex-direction:column-reverse}.facts dt{color:var(--muted);font-size:.9rem}.facts dd{margin:0;font:700 2rem var(--display)}
-        .filters{margin:0 0 8px}.filters .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+        .thesis h3{font-size:clamp(1.35rem,4vw,1.7rem)}
+        .thesis>p{max-width:65ch;margin:14px 0 22px}
+        .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;margin:0 0 24px;padding:16px;background:var(--tint);border-radius:12px}
+        .facts div{display:flex;flex-direction:column-reverse;gap:4px}
+        .facts dt{color:var(--muted);font-size:.8rem;line-height:1.3}
+        .facts dd{margin:0;font:700 clamp(1.35rem,4.5vw,2rem)/1.1 var(--display)}
+
+        /* Lists & Grids */
+        .filters{margin:16px 0 8px}
+        .filters .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
         ul{list-style:none;margin:0;padding:0}
-        .proj,.edu li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:12px 32px;align-items:start;padding-block:24px;border-bottom:1px solid var(--line)}
+        .proj,.edu li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:12px 32px;align-items:start;padding-block:22px;border-bottom:1px solid var(--line)}
         .stack{color:var(--muted);font-size:.9rem;margin-top:4px}
-        .edu li{grid-template-columns:minmax(0,1fr) auto auto}.edu p{color:var(--muted)}.edu .grade{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-        dl.skills{margin:0}.skills div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:4px 24px;padding-block:10px}.skills dt{font-weight:600}.skills dd{margin:0;color:var(--muted)}
-        footer{padding-block:72px 40px;color:var(--muted);font-size:.9rem}
+        .edu li{grid-template-columns:minmax(0,1fr) auto auto}
+        .edu p{color:var(--muted);margin-top:2px}
+        .edu .grade{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+
+        /* Skills */
+        dl.skills{margin:16px 0 0}
+        .skills div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:4px 24px;padding-block:10px;border-bottom:1px solid var(--line)}
+        .skills div:last-child{border-bottom:none}
+        .skills dt{font-weight:600}
+        .skills dd{margin:0;color:var(--muted)}
+
+        /* Contact */
+        .contact{margin-top:clamp(48px,8vw,72px);background:var(--tint);border-radius:16px;padding:clamp(28px,6vw,40px) 20px;text-align:center}
+        .contact h2{font-size:clamp(1.85rem,5vw,2.5rem);margin:0 auto 12px}
+        .details {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin: 0 0 20px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+        .details span{user-select:all}
+        .contact .row{justify-content:center}
+
+        footer{padding-block:48px 36px;color:var(--muted);font-size:.9rem;text-align:center}
         .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-        @media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.photo{order:-1}.proj,.edu li,.skills div{grid-template-columns:minmax(0,1fr)}.proj .btn{justify-self:start}}
+
+        /* Mobile Breakpoint */
+        @media (max-width:760px){
+            nav{justify-content:center;gap:8px 18px}
+            .hero{grid-template-columns:minmax(0,1fr);text-align:center;padding-top:12px}
+            .photo{order:-1;margin:0 auto}
+            .lede{margin-inline:auto}
+            .hero .row{justify-content:center}
+            .proj,.edu li,.skills div{grid-template-columns:minmax(0,1fr)}
+            .proj .btn{justify-self:start;margin-top:4px}
+            .edu .row{margin-top:4px}
+        }
+
+        @media (max-width:480px){
+            .facts{grid-template-columns:minmax(0,1fr);gap:14px;background:#f7faff;border:1px solid var(--line)}
+            .facts div{flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+            .facts div:last-child{padding-bottom:0;border-bottom:none}
+            .facts dt{font-size:.875rem;text-align:left}
+            .facts dd{flex-shrink:0}
+            .thesis .row{flex-direction:column}
+            .thesis .row .btn{width:100%;white-space:nowrap}
+        }
+
         @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     </style>
 </head>
 <body>
     <div class="wrap">
         <nav aria-label="Sections">
+            <a href="#education">Education</a>
             <a href="#thesis">Thesis</a>
             <a href="#projects">Projects</a>
-            <a href="#education">Education</a>
-            <!-- <a href="#skills">Skills</a> -->
+            <a href="#skills">Skills</a>
             <a href="#contact">Contact me</a>
         </nav>
         <header class="hero">
@@ -64,9 +128,9 @@
                 <h1>Mushfique Tajwar</h1>
                 <p class="lede">Computer Science and Engineering graduate from BRAC University. I build web applications and machine learning models, and I'm looking for a software development role.</p>
                 <div class="row">
-                    <a class="btn solid" href="#projects">See my projects</a>
+                    <!-- <a class="btn solid" href="#projects">See my projects</a> -->
+                    <a class="btn solid" href="https://www.linkedin.com/in/mushfique-tajwar" target="_blank" rel="noopener">LinkedIn</a>
                     <a class="btn" href="https://github.com/mushfique-tajwar" target="_blank" rel="noopener">GitHub</a>
-                    <a class="btn" href="https://www.linkedin.com/in/mushfique-tajwar" target="_blank" rel="noopener">LinkedIn</a>
                     <a class="btn" href="https://drive.google.com/file/d/10-e909r1Qwcm5JEbbxJbrJYdZkR0_gCK/view?usp=sharing" target="_blank" rel="noopener">Curriculum Vitae</a>
                     <a class="btn" href="#contact">Contact me</a>
                 </div>
@@ -76,62 +140,6 @@
             </div>
         </header>
         <main>
-            <!-- <section id="education">
-                <h2>Education and certificates</h2>
-                <p>I have completed my education with a strong foundation in computer science and engineering.</p>
-                <ul class="edu">
-                    <li>
-                        <div>
-                            <h3>B.Sc. in Computer Science and Engineering</h3><p>BRAC University, 2022 to 2026</p>
-                        </div>
-                        <p class="grade">
-                            CGPA 3.65 / 4.00
-                        </p>
-                        <div class="row">
-                            <a class="btn" href="https://drive.google.com/file/d/REPLACE-BSC-CERTIFICATE/view" target="_blank" rel="noopener">
-                                Certificate
-                                <span class="sr">for B.Sc. in Computer Science and Engineering</span>
-                            </a>
-                            <a class="btn" href="https://drive.google.com/file/d/REPLACE-BSC-TRANSCRIPT/view" target="_blank" rel="noopener">
-                                Transcript
-                                <span class="sr">for B.Sc. in Computer Science and Engineering</span>
-                            </a>
-                        </div>
-                    </li>
-                    <li>
-                        <div>
-                            <h3>Higher Secondary Certificate (HSC)</h3><p>Saint Joseph Higher Secondary School, Batch 2021</p>
-                        </div>
-                        <p class="grade">
-                            GPA 5.00 / 5.00
-                        </p>
-                        <div class="row">
-                            <a class="btn" href="https://drive.google.com/file/d/REPLACE-HSC-CERTIFICATE/view" target="_blank" rel="noopener">
-                                Certificate<span class="sr"> for Higher Secondary Certificate</span>
-                            </a>
-                            <a class="btn" href="https://drive.google.com/file/d/REPLACE-HSC-TRANSCRIPT/view" target="_blank" rel="noopener">
-                                Transcript<span class="sr"> for Higher Secondary Certificate</span>
-                            </a>
-                        </div>
-                    </li>
-                    <li>
-                        <div>
-                            <h3>Secondary School Certificate (SSC)</h3><p>Mohammadpur Preparatory School and College, Batch 2019</p>
-                        </div>
-                        <p class="grade">
-                            GPA 5.00 / 5.00
-                        </p>
-                        <div class="row">
-                            <a class="btn" href="https://drive.google.com/file/d/REPLACE-SSC-CERTIFICATE/view" target="_blank" rel="noopener">
-                                Certificate<span class="sr"> for Secondary School Certificate</span>
-                            </a>
-                            <a class="btn" href="https://drive.google.com/file/d/REPLACE-SSC-TRANSCRIPT/view" target="_blank" rel="noopener">
-                                Transcript<span class="sr"> for Secondary School Certificate</span>
-                            </a>
-                        </div>
-                    </li>
-                </ul>
-            </section> -->
             <section id="education">
                 <h2>Education and certificates</h2>
                 <p>I have completed my education with a strong foundation in computer science and engineering.</p>
@@ -190,45 +198,38 @@
             </section>
             <section id="thesis">
                 <h2>Thesis</h2>
-                <article class="thesis"><h3>Mood stabilization with VR and EEG</h3>
-                <p>
-                    For my undergraduate thesis I led a team of five to build a brain-computer interface that classifies mood in real time from EEG recorded during VR stimuli, then recommends content. The pipeline cleans signals with Artifact Subspace Reconstruction and a 1-50 Hz bandpass filter, extracts Welch PSD features and feeds a CNN-BiLSTM with multi-head self-attention.
-                </p>
-                <dl class="facts">
-                    <div>
-                        <dt>leave-one-subject-out accuracy</dt>
-                        <dd>40.8%</dd>
+                <article class="thesis">
+                    <h3>Mood stabilization with VR and EEG</h3>
+                    <p>
+                        For my undergraduate thesis I led a team of five to build a brain-computer interface that classifies mood in real time from EEG recorded during VR stimuli, then recommends content. The pipeline cleans signals with Artifact Subspace Reconstruction and a 1-50 Hz bandpass filter, extracts Welch PSD features and feeds a CNN-BiLSTM with multi-head self-attention.
+                    </p>
+                    <dl class="facts">
+                        <div>
+                            <dt>leave-one-subject-out accuracy</dt>
+                            <dd>40.8%</dd>
+                        </div>
+                        <div>
+                            <dt>emotional quadrants</dt>
+                            <dd>4</dd>
+                        </div>
+                        <div>
+                            <dt>brainwave bands</dt>
+                            <dd>5</dd>
+                        </div>
+                    </dl>
+                    <div class="row">
+                        <a class="btn solid" href="https://drive.google.com/file/d/1Cj_nttXyMH7paokg-pyNAzcoGISYrzhS/view?usp=sharing" target="_blank" rel="noopener">Read thesis report</a>
+                        <a class="btn" href="https://github.com/mushfique-tajwar/VR-EEG-Deep-Learning" target="_blank" rel="noopener">View thesis repository</a>
                     </div>
-                    <div>
-                        <dt>emotional quadrants</dt>
-                        <dd>4</dd>
-                    </div>
-                    <div>
-                        <dt>brainwave bands</dt>
-                        <dd>5</dd>
-                    </div>
-                </dl>
-                <a class="btn solid" href="https://drive.google.com/file/d/1Cj_nttXyMH7paokg-pyNAzcoGISYrzhS/view?usp=sharing" target="_blank" rel="noopener">Read thesis report</a>
-                <a class="btn" href="https://github.com/mushfique-tajwar/VR-EEG-Deep-Learning" target="_blank" rel="noopener">View thesis repository</a>
-            </article>
+                </article>
             </section>
             <section id="projects">
-                <h2>
-                    Projects
-                </h2>
+                <h2>Projects</h2>
                 <div class="row filters" role="group" aria-label="Filter projects">
-                    <button class="btn" data-f="all" aria-pressed="true">
-                        All
-                    </button>
-                    <button class="btn" data-f="web" aria-pressed="false">
-                        Web
-                    </button>
-                    <button class="btn" data-f="ml" aria-pressed="false">
-                        Machine learning
-                    </button>
-                    <button class="btn" data-f="sys" aria-pressed="false">
-                        Systems, robotics and graphics
-                    </button>
+                    <button class="btn" data-f="all" aria-pressed="true">All</button>
+                    <button class="btn" data-f="web" aria-pressed="false">Web</button>
+                    <button class="btn" data-f="ml" aria-pressed="false">Machine learning</button>
+                    <button class="btn" data-f="sys" aria-pressed="false">Systems, robotics and graphics</button>
                 </div>
                 <ul>
                     <li class="proj" data-cat="web">
@@ -303,15 +304,18 @@
                     </li>
                     <li class="proj" data-cat="sys">
                         <div>
-                            <h3>Study Assistant Robot</h3><p class="stack">Embedded systems, sensors, robotics</p>
+                            <h3>Study Assistant Robot</h3>
+                            <p class="stack">Embedded systems, sensors, robotics</p>
                         </div>
                         <p>
                             A robot that turns distance and motion sensing into servo movement and audio-visual feedback.
                         </p>
                         <a class="btn" href="https://github.com/mushfique-tajwar/Study-Assistant-Robot" target="_blank" rel="noopener">View repository<span class="sr"> for Study Assistant Robot</span></a>
-                    </li><li class="proj" data-cat="sys">
+                    </li>
+                    <li class="proj" data-cat="sys">
                         <div>
-                            <h3>3D Tower Defense</h3><p class="stack">Python, OpenGL</p>
+                            <h3>3D Tower Defense</h3>
+                            <p class="stack">Python, OpenGL</p>
                         </div>
                         <p>
                             A 3D game with multiple levels and tower upgrades. I led a team of three and worked on game logic and model graphics.
@@ -356,20 +360,20 @@
                     </div>
                 </dl>
             </section>
-            <div class="contact" id="contact"><h2>Contact me</h2>
-                <p>
-                    <span>mushfique.tajwar.bd@gmail.com</span><br>
-                    <span>+880 1591 142366</span>
-                </p>
+            <div class="contact" id="contact">
+                <h2>Contact me</h2>
                 <p class="details">
+                    <span>mushfique.tajwar.bd@gmail.com</span>
+                    <span>+880 1591-142366</span>
+                </p>
                 <div class="row">
                     <a class="btn" href="mailto:mushfique.tajwar.bd@gmail.com">Email</a>
                     <a class="btn" href="tel:+8801591142366">Call</a>
                     <a class="btn" href="https://wa.me/mushfique.tajwar.bd" target="_blank" rel="noopener">WhatsApp</a>
-                    <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
-                    <a class="btn" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+                    <a class="btn" href="https://www.linkedin.com/in/mushfique-tajwar" target="_blank" rel="noopener">LinkedIn</a>
+                    <!-- <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a> -->
+                    <a class="btn" href="https://www.m.me/mtrutab" target="_blank" rel="noopener">Facebook Messenger</a>
                 </div>
-                </p>
             </div>
         </main>
         <footer>Mushfique Tajwar - Dhaka, Bangladesh</footer>
