@@ -8,11 +8,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}*{box-sizing:border-box}
-/* Layout: single left-aligned column; EEG traces under the name; ruled project rows */
-:root{--bg:#f6f8fb;--surface:#fff;--ink:#132039;--muted:#53607a;--line:#d8dfeb;--accent:#2948d6;--on:#fff;
+/* Layout: single left-aligned column; photo and contact buttons beside the name; ruled project rows */
+:root{color-scheme:light;--bg:#fff;--surface:#fff;--ink:#111c36;--muted:#4f5b75;--line:#e3e8f2;--accent:#1857e6;--on:#fff;--tint:#eef4ff;
 --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1526;--surface:#151e33;--ink:#e8edf8;--muted:#9fabc6;--line:#27334f;--accent:#93a8ff;--on:#0e1526;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1526;--surface:#151e33;--ink:#e8edf8;--muted:#9fabc6;--line:#27334f;--accent:#93a8ff;--on:#0e1526;color-scheme:dark}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--body)}
 .wrap{max-width:1000px;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
@@ -22,96 +20,65 @@ h2{font-size:2rem;margin-bottom:24px}h3{font-size:1.25rem;font-weight:700}
 p{margin:0}a{color:var(--accent)}
 nav{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:flex-end;padding-block:20px}
 nav a{color:var(--muted);text-decoration:none;font-weight:500}nav a:hover{color:var(--accent)}
-header.hero{padding-block:48px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 56px;align-items:center;padding-block:32px 0}
+.photo{width:clamp(180px,26vw,280px);aspect-ratio:1;border-radius:50%;background:var(--tint);display:grid;place-items:center;overflow:hidden;font:700 4rem var(--display);color:var(--accent)}
+.photo>*{grid-area:1/1}.photo img{width:100%;height:100%;object-fit:cover}
+.contact{margin-top:24px;background:var(--tint);border-radius:14px;padding:20px;grid-column:1/-1}
+.contact h2{font-size:1.4rem;margin-bottom:12px}
+.details{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:14px;font-weight:600;overflow-wrap:anywhere}.details span{user-select:all}
 .lede{font-size:1.2rem;color:var(--muted);max-width:56ch;margin:24px 0 28px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-block;font:600 .9rem var(--body);color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 16px;text-decoration:none;cursor:pointer}
 .btn:hover{border-color:var(--accent)}
 .btn.solid{background:var(--accent);border-color:var(--accent);color:var(--on)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-figure{margin:48px 0 0}canvas{width:100%;height:200px;display:block}
-figcaption{font-size:.85rem;color:var(--muted)}
 section{padding-block:72px 0;scroll-margin-top:16px}
 .thesis{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,5vw,40px)}
-.thesis h3{font-size:1.7rem}.thesis>p{max-width:65ch;margin:14px 0 20px}
+.thesis h3{font-size:1.7rem}.thesis>.btn{margin:0 6px 8px 0}.thesis>p{max-width:65ch;margin:14px 0 20px}
 .facts{display:flex;flex-wrap:wrap;gap:16px 48px;margin:0 0 24px}
 .facts div{display:flex;flex-direction:column-reverse}.facts dt{color:var(--muted);font-size:.9rem}.facts dd{margin:0;font:700 2rem var(--display)}
-.filters{margin:40px 0 8px}.filters .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.filters{margin:0 0 8px}.filters .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 ul{list-style:none;margin:0;padding:0}
 .proj,.edu li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:12px 32px;align-items:start;padding-block:24px;border-bottom:1px solid var(--line)}
 .stack{color:var(--muted);font-size:.9rem;margin-top:4px}
 .edu li{grid-template-columns:minmax(0,1fr) auto auto}.edu p{color:var(--muted)}.edu .grade{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 dl.skills{margin:0}.skills div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:4px 24px;padding-block:10px}.skills dt{font-weight:600}.skills dd{margin:0;color:var(--muted)}
-footer{padding-block:72px 48px}footer .email{font:700 clamp(1.1rem,4.5vw,2rem) var(--display);overflow-wrap:anywhere;margin-bottom:20px;user-select:all}
-dialog{width:min(860px,calc(100% - 32px));max-height:90vh;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:20px}
-dialog::backdrop{background:rgb(8 12 24/.7)}
-.dhead{display:flex;justify-content:space-between;gap:16px;align-items:start;margin-bottom:16px}
-dialog img{display:block;max-width:100%;margin:0 auto 12px}
+footer{padding-block:72px 40px;color:var(--muted);font-size:.9rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:760px){.proj,.edu li,.skills div{grid-template-columns:minmax(0,1fr)}.proj .btn{justify-self:start}}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.photo{order:-1}.proj,.edu li,.skills div{grid-template-columns:minmax(0,1fr)}.proj .btn{justify-self:start}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#thesis">Thesis</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact me</a></nav>
 <header class="hero">
-<h1>Mushfique Tajwar</h1>
+<div><h1>Mushfique Tajwar</h1>
 <p class="lede">Computer Science and Engineering graduate from BRAC University. I build web applications and machine learning models, and I’m looking for a software development role.</p>
-<div class="row"><a class="btn solid" href="#projects">See my projects</a><a class="btn" href="https://github.com/mushfique-tajwar" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/mushfique-tajwar" target="_blank" rel="noopener">LinkedIn</a></div>
-<figure><canvas id="eeg" aria-hidden="true"></canvas><figcaption>Illustration of four-channel EEG, the signal behind my undergraduate thesis.</figcaption></figure>
+<div class="row"><a class="btn solid" href="#projects">See my projects</a><a class="btn" href="https://github.com/mushfique-tajwar" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/mushfique-tajwar" target="_blank" rel="noopener">LinkedIn</a></div></div>
+<div class="photo"><span aria-hidden="true">MT</span><img src="photo.jpg" alt="Mushfique Tajwar" onerror="this.remove()"></div>
+<div class="contact" id="contact"><h2>Contact me</h2>
+<div class="row"><a class="btn solid" href="tel:+8801591142366">Call</a><a class="btn" href="https://wa.me/8801591142366" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="mailto:mushfique.tajwar.bd@gmail.com">Email</a><a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a class="btn" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></div>
+<p class="details"><span>+880 1591 142366</span><span>mushfique.tajwar.bd@gmail.com</span></p></div>
 </header>
 <main>
-<section id="projects"><h2>Projects</h2>
+<section id="thesis"><h2>Thesis</h2>
 <article class="thesis"><h3>Mood stabilization with VR and EEG</h3>
 <p>For my undergraduate thesis I led a team of five to build a brain-computer interface that classifies mood in real time from EEG recorded during VR stimuli, then recommends content. The pipeline cleans signals with Artifact Subspace Reconstruction and a 1–50 Hz bandpass filter, extracts Welch PSD features and feeds a CNN-BiLSTM with multi-head self-attention.</p>
 <dl class="facts"><div><dt>leave-one-subject-out accuracy</dt><dd>40.8%</dd></div><div><dt>emotional quadrants</dt><dd>4</dd></div><div><dt>brainwave bands</dt><dd>5</dd></div></dl>
-<a class="btn solid" href="https://github.com/mushfique-tajwar/VR-EEG-Deep-Learning" target="_blank" rel="noopener">View thesis repository</a></article>
+<a class="btn solid" href="https://github.com/mushfique-tajwar/VR-EEG-Deep-Learning" target="_blank" rel="noopener">View thesis repository</a> <a class="btn" href="https://drive.google.com/file/d/REPLACE-THESIS-REPORT/view" target="_blank" rel="noopener">Read thesis report</a></article></section>
+<section id="projects"><h2>Projects</h2>
 <div class="row filters" role="group" aria-label="Filter projects"><button class="btn" data-f="all" aria-pressed="true">All</button><button class="btn" data-f="web" aria-pressed="false">Web</button><button class="btn" data-f="ml" aria-pressed="false">Machine learning</button><button class="btn" data-f="sys" aria-pressed="false">Systems, robotics and graphics</button></div>
 <ul><li class="proj" data-cat="web"><div><h3>Rentacube</h3><p class="stack">MongoDB, Express, React, Node.js</p></div><p>A rental marketplace for listing and renting 100+ products across categories. Cloudinary image hosting made uploads 30% faster, and all 10+ testers found it easy to use.</p><a class="btn" href="https://github.com/mushfique-tajwar/Rentacube" target="_blank" rel="noopener">View repository<span class="sr"> for Rentacube</span></a></li><li class="proj" data-cat="ml"><div><h3>Local AI Security Log Analyzer</h3><p class="stack">Python, FastAPI, llama.cpp, Qwen3.5</p></div><p>An offline web app that analyzes server logs with a CPU-only local model. It chunks files larger than the model context, keeps original line references and flags unsupported detections.</p><a class="btn" href="https://github.com/mushfique-tajwar/Local-AI-Security-Log-Analyzer" target="_blank" rel="noopener">View repository<span class="sr"> for Local AI Security Log Analyzer</span></a></li><li class="proj" data-cat="web"><div><h3>Agrosphere</h3><p class="stack">Next.js, PostgreSQL</p></div><p>A social and e-commerce platform for farmers, built by a team of four. I worked on the social module and database integration. 80% of 20+ testers found it intuitive.</p><a class="btn" href="https://github.com/ahmrafi22/Agrosphere" target="_blank" rel="noopener">View repository<span class="sr"> for Agrosphere</span></a></li><li class="proj" data-cat="ml"><div><h3>Stroke Prediction Model</h3><p class="stack">Python, scikit-learn, Pandas</p></div><p>Models trained on 5,000+ patient records, reaching 95% accuracy. I led a team of three and built the preprocessing pipeline, which cut training time by 20%.</p><a class="btn" href="https://github.com/mushfique-tajwar/Stroke-Prediction-Machine-Learning-Model" target="_blank" rel="noopener">View repository<span class="sr"> for Stroke Prediction Model</span></a></li><li class="proj" data-cat="ml"><div><h3>VAE Hybrid Music Clustering</h3><p class="stack">Python, VAE, CVAE, Beta-VAE</p></div><p>Unsupervised clustering of dual-language music from audio and lyrics, evaluated with Silhouette score, ARI and NMI.</p><a class="btn" href="https://github.com/mushfique-tajwar/Variational-Autoencoders-Hybrid-Music-Clustering" target="_blank" rel="noopener">View repository<span class="sr"> for VAE Hybrid Music Clustering</span></a></li><li class="proj" data-cat="web"><div><h3>E-commerce Website</h3><p class="stack">PHP, SQL, HTML, CSS</p></div><p>A full-stack store with product, discount and account management for 200+ products. I led a team of five and made pages load 20% faster by optimizing queries.</p><a class="btn" href="https://github.com/mushfique-tajwar/eCommerce" target="_blank" rel="noopener">View repository<span class="sr"> for E-commerce Website</span></a></li><li class="proj" data-cat="sys"><div><h3>Mini Very Simple File System</h3><p class="stack">C, Linux</p></div><p>A command-line file system with its own shell, superblock and inodes, supporting file creation, appending and batch operations. Built by a team of three that I led.</p><a class="btn" href="https://github.com/mushfique-tajwar/MiniVerySimpleFileSystem" target="_blank" rel="noopener">View repository<span class="sr"> for Mini Very Simple File System</span></a></li><li class="proj" data-cat="sys"><div><h3>Study Assistant Robot</h3><p class="stack">Embedded systems, sensors, robotics</p></div><p>A robot that turns distance and motion sensing into servo movement and audio-visual feedback.</p><a class="btn" href="https://github.com/mushfique-tajwar/Study-Assistant-Robot" target="_blank" rel="noopener">View repository<span class="sr"> for Study Assistant Robot</span></a></li><li class="proj" data-cat="sys"><div><h3>3D Tower Defense</h3><p class="stack">Python, OpenGL</p></div><p>A 3D game with multiple levels and tower upgrades. I led a team of three and worked on game logic and model graphics.</p><a class="btn" href="https://github.com/mushfique-tajwar/3D-Base-Defense" target="_blank" rel="noopener">View repository<span class="sr"> for 3D Tower Defense</span></a></li></ul></section>
-<section id="education"><h2>Education and certificates</h2><ul class="edu"><li><div><h3>B.Sc. in Computer Science and Engineering</h3><p>BRAC University, 2022 to 2026</p></div><p class="grade">CGPA 3.65 / 4.00</p><div class="row"><button class="btn" data-doc="bsc-certificate" data-title="B.Sc. in Computer Science and Engineering: certificate">Certificate<span class="sr"> for B.Sc. in Computer Science and Engineering</span></button><button class="btn" data-doc="bsc-transcript" data-title="B.Sc. in Computer Science and Engineering: transcript">Transcript<span class="sr"> for B.Sc. in Computer Science and Engineering</span></button></div></li><li><div><h3>Higher Secondary Certificate</h3><p>Saint Joseph Higher Secondary School, Batch 2021</p></div><p class="grade">GPA 5.00 / 5.00</p><div class="row"><button class="btn" data-doc="hsc-certificate" data-title="Higher Secondary Certificate: certificate">Certificate<span class="sr"> for Higher Secondary Certificate</span></button><button class="btn" data-doc="hsc-transcript" data-title="Higher Secondary Certificate: transcript">Transcript<span class="sr"> for Higher Secondary Certificate</span></button></div></li><li><div><h3>Secondary School Certificate</h3><p>Mohammadpur Preparatory School and College, Batch 2019</p></div><p class="grade">GPA 5.00 / 5.00</p><div class="row"><button class="btn" data-doc="ssc-certificate" data-title="Secondary School Certificate: certificate">Certificate<span class="sr"> for Secondary School Certificate</span></button><button class="btn" data-doc="ssc-transcript" data-title="Secondary School Certificate: transcript">Transcript<span class="sr"> for Secondary School Certificate</span></button></div></li></ul></section>
+<section id="education"><h2>Education and certificates</h2><ul class="edu"><li><div><h3>B.Sc. in Computer Science and Engineering</h3><p>BRAC University, 2022 to 2026</p></div><p class="grade">CGPA 3.65 / 4.00</p><div class="row"><a class="btn" href="https://drive.google.com/file/d/REPLACE-BSC-CERTIFICATE/view" target="_blank" rel="noopener">Certificate<span class="sr"> for B.Sc. in Computer Science and Engineering</span></a><a class="btn" href="https://drive.google.com/file/d/REPLACE-BSC-TRANSCRIPT/view" target="_blank" rel="noopener">Transcript<span class="sr"> for B.Sc. in Computer Science and Engineering</span></a></div></li><li><div><h3>Higher Secondary Certificate</h3><p>Saint Joseph Higher Secondary School, Batch 2021</p></div><p class="grade">GPA 5.00 / 5.00</p><div class="row"><a class="btn" href="https://drive.google.com/file/d/REPLACE-HSC-CERTIFICATE/view" target="_blank" rel="noopener">Certificate<span class="sr"> for Higher Secondary Certificate</span></a><a class="btn" href="https://drive.google.com/file/d/REPLACE-HSC-TRANSCRIPT/view" target="_blank" rel="noopener">Transcript<span class="sr"> for Higher Secondary Certificate</span></a></div></li><li><div><h3>Secondary School Certificate</h3><p>Mohammadpur Preparatory School and College, Batch 2019</p></div><p class="grade">GPA 5.00 / 5.00</p><div class="row"><a class="btn" href="https://drive.google.com/file/d/REPLACE-SSC-CERTIFICATE/view" target="_blank" rel="noopener">Certificate<span class="sr"> for Secondary School Certificate</span></a><a class="btn" href="https://drive.google.com/file/d/REPLACE-SSC-TRANSCRIPT/view" target="_blank" rel="noopener">Transcript<span class="sr"> for Secondary School Certificate</span></a></div></li></ul></section>
 <section id="skills"><h2>Skills</h2><dl class="skills"><div><dt>Languages</dt><dd>Python, JavaScript, PHP, HTML, CSS, SQL, C</dd></div><div><dt>Frameworks</dt><dd>Node.js, Express.js, React.js, Next.js</dd></div><div><dt>Data science</dt><dd>Neural networks, Pandas, NumPy, scikit-learn, TensorFlow, PyTorch</dd></div><div><dt>Databases</dt><dd>MongoDB, MySQL, PostgreSQL, NeonDB, Cloudinary</dd></div><div><dt>Tools</dt><dd>Linux, Git, GitHub, VS Code, IntelliJ, PyCharm, Vercel</dd></div><div><dt>Ways of working</dt><dd>Agile, Scrum, OOP, DevOps, CI/CD</dd></div><div><dt>Spoken languages</dt><dd>English and Bengali</dd></div></dl></section>
 </main>
-<footer id="contact"><h2>Get in touch</h2><p class="email">mushfique.tajwar.bd@gmail.com</p>
-<div class="row"><button class="btn solid" id="copy">Copy email address</button><a class="btn" href="mailto:mushfique.tajwar.bd@gmail.com">Write an email</a></div></footer>
+<footer>Mushfique Tajwar, Dhaka, Bangladesh</footer>
 </div>
-<dialog id="viewer" aria-labelledby="dtitle"><div class="dhead"><h3 id="dtitle"></h3><button class="btn" id="close">Close</button></div><div id="pages"></div></dialog>
 <script>
-// To add a scan, put the image in the certificates folder under the name below.
-// For a multi-page transcript, list every page: ["certificates/a-1.jpg","certificates/a-2.jpg"]
-const DOCS={
- "bsc-certificate":["certificates/bsc-certificate.jpg"],
- "bsc-transcript":["certificates/bsc-transcript.jpg"],
- "hsc-certificate":["certificates/hsc-certificate.jpg"],
- "hsc-transcript":["certificates/hsc-transcript.jpg"],
- "ssc-certificate":["certificates/ssc-certificate.jpg"],
- "ssc-transcript":["certificates/ssc-transcript.jpg"]};
-const dlg=document.getElementById('viewer'),pages=document.getElementById('pages');
-document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>{
- document.getElementById('dtitle').textContent=b.dataset.title;pages.replaceChildren();
- DOCS[b.dataset.doc].forEach(src=>{const i=new Image();i.alt=b.dataset.title;
-  i.onerror=()=>{const p=document.createElement('p');p.textContent='This image has not been added yet.';i.replaceWith(p)};
-  i.src=src;pages.append(i)});
- dlg.showModal()});
-document.getElementById('close').onclick=()=>dlg.close();
-dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
  document.querySelectorAll('.proj').forEach(p=>p.hidden=b.dataset.f!=='all'&&p.dataset.cat!==b.dataset.f)});
-const copy=document.getElementById('copy');
-copy.onclick=()=>{const el=document.querySelector('.email');
- const fail=()=>{getSelection().selectAllChildren(el);copy.textContent='Email selected, copy it'};
- navigator.clipboard?navigator.clipboard.writeText(el.textContent).then(()=>copy.textContent='Copied',fail):fail()};
-const c=document.getElementById('eeg');
-function draw(){const w=c.clientWidth,h=200,r=devicePixelRatio||1;c.width=w*r;c.height=h*r;
- const g=c.getContext('2d');g.scale(r,r);g.strokeStyle=getComputedStyle(c).getPropertyValue('--accent');g.lineWidth=1.3;
- for(let k=0;k<4;k++){g.globalAlpha=1-k*.18;g.beginPath();
-  for(let x=0;x<=w;x+=2){const burst=Math.exp(-Math.pow((x/w-(.2+k*.2))*7,2));
-   const y=25+k*50+Math.sin(x*.045+k)*5+Math.sin(x*.13+k*2.3)*3+Math.sin(x*.31+k*5)*2+Math.sin(x*.19)*13*burst;
-   x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}}
-draw();addEventListener('resize',draw);
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
-new MutationObserver(draw).observe(document.documentElement,{attributeFilter:['data-theme']});
 </script>
 </body>
 </html>
